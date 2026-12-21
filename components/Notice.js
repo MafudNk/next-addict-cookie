@@ -38,11 +38,11 @@ export default async function Notice() {
   const lines = collectionLines(products);
 
   return (
-    <section className="px-4 md:px-20 py-10">
-      <div className="max-w-5xl mx-auto bg-white border border-orange-100 rounded-3xl shadow-sm p-6 md:p-8 space-y-8">
+    <section className="px-2 py-6 sm:px-4 sm:py-10 md:px-20">
+      <div className="mx-auto max-w-5xl space-y-6 rounded-3xl border border-orange-100 bg-white p-4 shadow-sm sm:space-y-8 sm:p-6 md:p-8">
         {highlights.length > 0 && (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <div className="grid grid-cols-1 gap-4 text-center sm:gap-6 md:grid-cols-3">
               {highlights.map((text) => (
                 <div key={text}>
                   <p className="text-2xl mb-2">✨</p>

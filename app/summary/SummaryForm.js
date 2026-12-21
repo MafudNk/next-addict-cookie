@@ -6,7 +6,7 @@ import { useCart } from "@/components/CartProvider";
 import { createOrder } from "@/lib/api/orders";
 import { formatRupiah } from "@/lib/format";
 
-const input = "w-full border rounded px-3 py-2 text-gray-900";
+const input = "min-h-11 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base text-gray-900";
 const label = "block text-sm font-medium text-gray-900";
 
 export default function SummaryForm({ products }) {
@@ -61,55 +61,58 @@ export default function SummaryForm({ products }) {
   };
 
   return (
-    <div className="max-w-xl mx-auto p-4 space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Ringkasan Pesanan</h1>
+    <div className="mx-auto max-w-xl space-y-5 p-4 sm:space-y-6 sm:p-6">
+      <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">Ringkasan Pesanan</h1>
 
-      <ul className="bg-white shadow rounded p-4 space-y-2">
+      <ul className="space-y-3 rounded-xl bg-white p-4 shadow">
         {cart.ready && lines.length === 0 && (
           <li className="text-gray-700">Keranjang masih kosong.</li>
         )}
         {lines.map(({ product, qty }) => (
-          <li key={product.id} className="flex justify-between items-center border-b pb-1">
-            <div>
-              <p className="text-gray-900">{product.name}</p>
-              <div className="flex items-center gap-2 mt-1">
+          <li key={product.id} className="flex items-center justify-between gap-3 border-b pb-3">
+            <div className="min-w-0">
+              <p className="text-sm leading-snug text-gray-900 sm:text-base">{product.name}</p>
+              <div className="mt-2 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => cart.add(product.id, -1)}
+                  disabled={qty === 0}
                   aria-label={`Kurangi ${product.name}`}
-                  className="bg-gray-200 px-2 rounded text-gray-900"
+                  className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg bg-gray-200 text-lg text-gray-900 transition-colors hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-40 sm:size-8 sm:text-base"
                 >
                   -
                 </button>
-                <span className="text-gray-900">{qty}</span>
+                <span className="min-w-6 text-center tabular-nums text-gray-900">{qty}</span>
                 <button
                   type="button"
                   disabled={product.remaining != null && qty >= product.remaining}
                   onClick={() => cart.add(product.id, 1)}
                   aria-label={`Tambah ${product.name}`}
-                  className="bg-gray-200 px-2 rounded text-gray-900 disabled:opacity-40"
+                  className="inline-flex size-11 cursor-pointer items-center justify-center rounded-lg bg-gray-200 text-lg text-gray-900 transition-colors hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-40 sm:size-8 sm:text-base"
                 >
                   +
                 </button>
               </div>
             </div>
-            <span className="text-sm text-gray-900">{formatRupiah(product.price * qty)}</span>
+            <span className="shrink-0 text-sm tabular-nums text-gray-900">{formatRupiah(product.price * qty)}</span>
           </li>
         ))}
-        <li className="flex justify-between font-semibold text-gray-900 pt-2">
+        <li className="flex justify-between pt-1 font-semibold text-gray-900">
           <span>Total</span>
-          <span>{formatRupiah(total)}</span>
+          <span className="tabular-nums">{formatRupiah(total)}</span>
         </li>
-        <button
-          type="button"
-          onClick={() => router.push("/order")}
-          className="w-full py-2 bg-gray-300 text-gray-800 rounded"
-        >
-          ← Tambah Pesanan
-        </button>
+        <li>
+          <button
+            type="button"
+            onClick={() => router.push("/order")}
+            className="min-h-11 w-full cursor-pointer rounded-lg bg-gray-200 px-3 py-2 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-300"
+          >
+            ← Tambah Pesanan
+          </button>
+        </li>
       </ul>
 
-      <form onSubmit={handleSubmit} className="space-y-4 bg-white shadow p-4 rounded">
+      <form onSubmit={handleSubmit} className="space-y-4 rounded-xl bg-white p-4 shadow sm:p-5">
         <div>
           <label htmlFor="nama" className={label}>Nama</label>
           <input id="nama" name="nama" type="text" autoComplete="name" className={input} required maxLength={100} />
@@ -163,8 +166,10 @@ export default function SummaryForm({ products }) {
         <button
           type="submit"
           disabled={loading || lines.length === 0}
-          className={`w-full py-3 rounded-lg font-semibold text-white transition ${
-            loading || lines.length === 0 ? "bg-orange-300 cursor-not-allowed" : "bg-orange-500 hover:bg-orange-600"
+          className={`min-h-12 w-full rounded-xl px-4 py-3 text-base font-semibold transition ${
+            loading || lines.length === 0
+              ? "cursor-not-allowed bg-orange-200 text-orange-900"
+              : "cursor-pointer bg-orange-700 text-white hover:bg-orange-800 active:bg-orange-900"
           }`}
         >
           {loading ? "Mengirim Pesanan..." : "Pesan"}

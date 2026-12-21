@@ -5,12 +5,19 @@ import { formatRupiah } from "@/lib/format";
 
 export default function ProductCard({ product }) {
   return (
-    <Link href={`/produk/${product.slug}`}>
-      <div className="bg-white rounded-3xl shadow-sm p-4 hover:shadow-md transition h-full">
-        <ProductImage src={product.thumbnail} alt={product.name} width={300} height={300} className="rounded-2xl mx-auto mb-4" />
-        <h3 className="font-semibold text-lg text-center text-gray-900">{product.name}</h3>
-        <p className="text-center font-bold mt-2 text-gray-800">{formatRupiah(product.price)}</p>
-        <div className="text-center mt-2"><AvailabilityBadge product={product} /></div>
+    <Link href={`/produk/${product.slug}`} className="block h-full">
+      <div className="flex h-full flex-col rounded-2xl bg-white p-3 shadow-sm transition hover:shadow-md sm:rounded-3xl sm:p-4">
+        <ProductImage
+          src={product.thumbnail}
+          alt={product.name}
+          width={300}
+          height={300}
+          sizes="(min-width: 768px) 30vw, 45vw"
+          className="mx-auto mb-3 h-auto w-full rounded-xl object-cover sm:mb-4 sm:rounded-2xl"
+        />
+        <h3 className="line-clamp-2 text-center text-sm font-semibold text-gray-900 sm:text-lg">{product.name}</h3>
+        <p className="mt-1.5 text-center text-sm font-bold text-gray-800 sm:mt-2 sm:text-base">{formatRupiah(product.price)}</p>
+        <div className="mt-auto pt-2 text-center"><AvailabilityBadge product={product} /></div>
       </div>
     </Link>
   );

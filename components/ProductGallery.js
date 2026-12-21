@@ -19,7 +19,7 @@ export default function ProductGallery({ images, alt }) {
     >
       {(images.length ? images : [""]).map((img, i) => (
         <SwiperSlide key={img || "placeholder"}>
-          <ProductImage src={img} alt={alt} width={600} height={600} priority={i === 0} sizes="(min-width:768px) 33vw, 100vw" className="rounded shadow-md" />
+          <ProductImage src={img} alt={alt} width={600} height={600} priority={i === 0} sizes="(min-width:768px) 33vw, 100vw" className="h-auto w-full rounded shadow-md" />
         </SwiperSlide>
       ))}
     </Swiper>

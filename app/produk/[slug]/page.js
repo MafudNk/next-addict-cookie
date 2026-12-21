@@ -41,23 +41,23 @@ export default async function ProductDetailPage({ params }) {
   const back = BACK[product.category] ?? BACK.soft;
 
   return (
-    <section className="bg-orange-50 py-10 px-4 md:px-20">
-      <div className="flex flex-col md:flex-row gap-10">
+    <section className="bg-orange-50 px-4 py-6 sm:py-8 md:px-20 md:py-10">
+      <div className="flex flex-col gap-6 md:flex-row md:gap-10">
         <div className="w-full md:w-1/3">
           <ProductGallery images={product.images} alt={product.name} />
         </div>
 
-        <div className="md:w-2/3">
+        <div className="min-w-0 md:w-2/3">
           {campaign && (
-            <span className="inline-block text-xs bg-orange-100 text-orange-700 px-3 py-1 rounded-full mb-3">
+            <span className="mb-3 inline-block rounded-full bg-orange-100 px-3 py-1 text-xs text-orange-800">
               {campaign.name}
             </span>
           )}
-          <h1 className="text-2xl font-bold mb-2 text-gray-800">{product.name}</h1>
-          <p className="text-xl font-semibold text-orange-600 mb-4">
+          <h1 className="mb-2 text-xl font-bold text-gray-800 sm:text-2xl">{product.name}</h1>
+          <p className="mb-4 text-lg font-semibold text-orange-800 sm:text-xl">
             {formatRupiah(product.price)} <AvailabilityBadge product={product} className="ml-2 align-middle" />
           </p>
-          {product.description && <p className="text-gray-700 mb-4">{product.description}</p>}
+          {product.description && <p className="mb-4 text-sm leading-relaxed text-gray-700 sm:text-base">{product.description}</p>}
 
           {product.ingredients.length > 0 && (
             <>
@@ -93,9 +93,12 @@ export default async function ProductDetailPage({ params }) {
             </div>
           )}
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <AddToCartButton product={product} />
-            <Link href={back.href} className="border border-orange-300 px-6 py-3 rounded-full text-orange-600 font-medium">
+            <Link
+              href={back.href}
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-orange-300 px-6 py-3 text-center text-sm font-medium text-orange-800 transition-colors hover:bg-orange-100 sm:text-base"
+            >
               {back.label}
             </Link>
           </div>

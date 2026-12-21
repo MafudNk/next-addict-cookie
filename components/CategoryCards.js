@@ -52,8 +52,8 @@ export default async function CategoryCards() {
   ].filter(Boolean);
 
   return (
-    <section className="bg-orange-50 px-6 py-16">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section className="bg-orange-50 px-4 py-12 sm:px-6 sm:py-14 md:py-16">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
         {categories.map((cat) => (
           <Link
             key={cat.title}
@@ -61,20 +61,20 @@ export default async function CategoryCards() {
             {...(cat.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
             <div
-              className={`relative cursor-pointer rounded-2xl p-6 shadow-sm transition hover:shadow-md ${
-                cat.highlight ? "bg-orange-100 border border-orange-200" : "bg-white"
+              className={`relative h-full cursor-pointer rounded-2xl p-5 shadow-sm transition hover:shadow-md sm:p-6 ${
+                cat.highlight ? "border border-orange-200 bg-orange-100" : "bg-white"
               }`}
             >
               {cat.badge && (
-                <span className="absolute top-4 right-4 text-xs font-semibold px-3 py-1 rounded-full bg-orange-500 text-white">
+                <span className="absolute right-4 top-4 rounded-full bg-orange-700 px-3 py-1 text-xs font-semibold text-white">
                   {cat.badge}
                 </span>
               )}
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
+              <h3 className="mb-2 pr-20 text-lg font-bold text-gray-900 sm:text-xl">
                 {cat.emoji} {cat.title}
               </h3>
-              <p className="text-gray-600 mb-4">{cat.desc}</p>
-              <span className="inline-flex items-center gap-1 text-sm font-semibold text-orange-600">
+              <p className="mb-4 text-sm text-gray-600 sm:text-base">{cat.desc}</p>
+              <span className="inline-flex min-h-8 items-center gap-1 text-sm font-semibold text-orange-800">
                 Lihat Selengkapnya →
               </span>
             </div>

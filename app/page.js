@@ -17,8 +17,8 @@ export default async function HomePage() {
   return (
     <>
       <HeroCarousel images={HERO_IMAGES} />
-      <section className="relative overflow-hidden bg-orange-50 py-20">
-        <div className="absolute -top-20 -left-20 w-[500px] h-[500px] -z-10 animate-blob mix-blend-multiply opacity-50 blur-sm">
+      <section className="relative overflow-hidden bg-orange-50 px-4 py-10 sm:px-6 sm:py-14 md:py-20">
+        <div className="absolute -left-20 -top-20 -z-10 size-[320px] animate-blob opacity-40 mix-blend-multiply blur-sm sm:size-[420px] md:size-[500px]">
           <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
             <path
               fill="#F59E0B"
@@ -28,9 +28,9 @@ export default async function HomePage() {
           </svg>
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
-          <Image src="/images/logo_baru_2-removebg-preview.png" alt="Addict Bite Cookie" width={400} height={200} className="max-w-full h-auto" />
-          <div className="text-gray-600 text-lg leading-relaxed">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-5 px-2 sm:px-6 md:grid-cols-2 md:px-10">
+          <Image src="/images/logo_baru_2-removebg-preview.png" alt="Addict Bite Cookie" width={400} height={200} className="mx-auto h-auto w-full max-w-xs sm:max-w-sm md:max-w-full" />
+          <div className="text-base leading-relaxed text-gray-600 sm:text-lg">
             <div>
               Bukan sekadar camilan— <br />
               ini adalah pengalaman rasa yang bikin nagih dari gigitan pertama. <br /><br />
@@ -40,8 +40,8 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 gap-5 items-center">
-          <div className="text-gray-600 text-2xl leading-relaxed text-center mt-8">
+        <div className="mx-auto mt-6 grid max-w-6xl grid-cols-1 items-center gap-5 px-2 sm:mt-8 sm:px-6">
+          <div className="text-center text-lg leading-relaxed text-gray-600 sm:text-xl md:text-2xl">
             <strong>-Where Every Bite Becomes an Addiction-</strong>
           </div>
         </div>

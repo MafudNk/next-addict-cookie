@@ -28,7 +28,7 @@ export default function WhatsAppConfirm() {
         href={order.waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-block bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg"
+        className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-green-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-800 sm:w-auto sm:text-base"
       >
         Konfirmasi via WhatsApp
       </a>

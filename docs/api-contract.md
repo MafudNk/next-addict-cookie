@@ -130,7 +130,8 @@ CORS: BE mengizinkan origin FE untuk `POST /api/order` dan `GET` katalog.
 ## 3. Di luar kontrak ini (murni repo BE)
 
 Dashboard admin, auth admin (Supabase Auth), update status order
-(`pending → paid → dikirim → done | cancelled`), manajemen produk/kuota/campaign.
+(`pending → paid → dikirim → done | cancelled`, hanya maju, `done`/`cancelled` final),
+cetak struk pesanan (`/admin/orders/[id]/print`, thermal 80mm), manajemen produk/kuota/campaign.
 FE tidak memanggil satupun dari ini.
 
 ## 4. Skema Supabase

@@ -9,12 +9,12 @@ export default async function CampaignTeaser() {
   const { headline, summary, ctaLabel, chips, teaserImage } = campaign.content;
 
   return (
-    <section className="px-4 md:px-20 py-12 bg-[#FBF7F2]">
-      <div className="max-w-6xl mx-auto bg-white rounded-3xl p-6 md:p-10 shadow-sm flex flex-col md:flex-row items-center gap-8">
+    <section className="bg-[#FBF7F2] px-4 py-10 sm:px-6 sm:py-12 md:px-20">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 rounded-3xl bg-white p-5 shadow-sm sm:p-6 md:flex-row md:gap-8 md:p-10">
         <div className="flex-1">
-          <p className="text-sm tracking-widest text-[#3A5A40] mb-2 uppercase">{campaign.name}</p>
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{headline || campaign.name}</h2>
-          {summary && <p className="text-gray-600 mb-4">{summary}</p>}
+          <p className="mb-2 text-xs uppercase tracking-widest text-[#3A5A40] sm:text-sm">{campaign.name}</p>
+          <h2 className="mb-4 text-xl font-bold text-gray-900 sm:text-2xl md:text-3xl">{headline || campaign.name}</h2>
+          {summary && <p className="mb-4 text-sm text-gray-600 sm:text-base">{summary}</p>}
 
           {chips.length > 0 && (
             <div className="flex flex-wrap gap-2 text-xs mb-6">
@@ -28,7 +28,7 @@ export default async function CampaignTeaser() {
 
           <Link
             href="/promo"
-            className="inline-block bg-[#C9A24D] text-white px-6 py-3 rounded-full font-medium hover:opacity-90 transition"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#C9A24D] px-6 py-3 text-sm font-semibold text-gray-900 transition hover:brightness-95 sm:text-base"
           >
             {ctaLabel || "Lihat Koleksi"} →
           </Link>
